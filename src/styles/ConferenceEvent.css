@@ -1,0 +1,345 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  background-color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+/* NAVIGATION BAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #133b6a;
+  color: white;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 100;
+}
+
+/* Event-specific navbar (for clarity if reused in other pages) */
+.navbar-event-conference {
+  background-color: #133b6a;
+  border-bottom: 4px solid #efc16b;
+}
+
+.company-logo {
+  font-size: 1.8rem;
+  color: #efc16b;
+  font-weight: 700;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 60px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #efc16b;
+}
+
+/* "Show Details" button */
+.btn-details {
+  background-color: #efc16b;
+  border: none;
+  color: #133b6a;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-details:hover {
+  background-color: #f4d47b;
+}
+
+/* SECTION WRAPPERS */
+.venue-wrapper,
+.addons-wrapper,
+.meals-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  width: 80%;
+  max-width: 1200px;
+  margin: 120px auto 0 auto;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 1.2rem;
+}
+
+/* SECTION TITLES */
+.section-title {
+  width: 100%;
+  max-width: 990px;
+  margin: 0 auto;
+  font-size: 2.5rem;
+  background-color: #133b6a;
+  color: #fff;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+/* CARDS */
+.venue-selection,
+.addons-selection,
+.meal-selection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  width: 100%;
+}
+
+.venue-card,
+.addons-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  color: #333;
+  width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.venue-card:hover,
+.addons-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.venue-card img,
+.addons-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.display-box1 {
+  padding-left: 20px;
+  margin-top: 20px;
+  overflow-y: auto;
+  height: 300px;
+  scrollbar-width: thin;
+  scrollbar-color: #b7b4b4 transparent;
+}
+
+.display-box1::-webkit-scrollbar {
+  width: 8px; 
+}
+
+.display-box1::-webkit-scrollbar-track {
+  background-color: transparent; 
+}
+
+.display-box1::-webkit-scrollbar-thumb {
+  background-color: #ffffff; 
+}
+
+.table-item-data {
+  width: 70vw;
+  border-collapse: collapse;
+  margin-left: -6px;
+}
+
+.table-item-data th,
+.table-item-data td {
+  padding: 8px;
+  border: 1px solid #ddd;
+  font-size: 23px;
+}
+
+.table-item-data th {
+  background-color: #f2f2f2;
+}
+
+.table-item-data tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.table-item-data tbody tr:hover {
+  background-color: #f2f2f2;
+}
+
+.table-item-data tbody tr:first-child:hover {
+  background-color: transparent;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 5px;
+  height: 35px;
+  width: 35px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-success {
+  background-color: #5291d9;
+  color: #fff;
+}
+
+.btn-warning {
+  background-color: #52d7d9;
+  color: #fff;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Button container under items */
+.button-container,
+.addons-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* TOTAL COST BOX */
+.total-cost {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font-size: 1.5rem;
+  color: #333;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  padding: 15px 20px;
+  width: 400px;
+  margin: 20px auto;
+}
+
+/* INPUT FIELDS */
+.input-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 1rem;
+}
+
+.input-box {
+  height: 40px;
+  width: 200px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
+}
+
+/* MEALS SECTION */
+.meal-section {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.meal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.meal-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.meal-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meal-cost {
+  font-weight: 600;
+  color: #133b6a;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .venue-wrapper,
+  .addons-wrapper,
+  .meals-wrapper {
+    width: 95%;
+    margin-top: 100px;
+  }
+
+  .venue-selection,
+  .addons-selection,
+  .meal-selection {
+    justify-content: center;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    height: auto;
+    padding: 10px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn-details {
+    width: 100%;
+  }
+}
